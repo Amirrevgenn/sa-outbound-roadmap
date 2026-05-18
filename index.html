@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir Dawoud — Outbound Scale Roadmap Q2 2026</title>
+  <style>
+    :root {
+      --brand: #00c896;
+      --brand-dim: #00a07a;
+      --bg: #0a0d12;
+      --surface: #111620;
+      --surface2: #161c28;
+      --border: #1e2838;
+      --text: #e8edf5;
+      --text-muted: #6b7a96;
+      --text-dim: #8e9ab5;
+      --done: #00c896;
+      --active: #f0a500;
+      --upcoming: #3a4561;
+      --johannes: #7c6ff7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #0d1220 0%, #0a0d12 60%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,200,150,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: rgba(0,200,150,0.1);
+      border: 1px solid rgba(0,200,150,0.2);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--brand); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-dim);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      text-align: center;
+    }
+    .hero-meta-item .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .hero-meta-item .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── CONTEXT BANNER ── */
+    .context-banner {
+      background: linear-gradient(135deg, rgba(124,111,247,0.1), rgba(124,111,247,0.05));
+      border: 1px solid rgba(124,111,247,0.25);
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 900px;
+      margin: 40px auto;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .context-banner .icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .context-banner h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #a89ff7;
+      margin-bottom: 6px;
+    }
+    .context-banner p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .context-banner strong { color: var(--text); }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      padding: 48px 0 64px;
+    }
+    .timeline-track {
+      position: relative;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--done) 0%, var(--done) 45%, var(--active) 45%, var(--active) 55%, var(--upcoming) 55%, var(--upcoming) 100%);
+      border-radius: 2px;
+    }
+
+    .phase {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .phase-dot {
+      width: 58px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 3px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .dot.done {
+      background: var(--done);
+      border-color: var(--done);
+      color: #000;
+    }
+    .dot.done::after { content: '✓'; }
+    .dot.active {
+      background: rgba(240,165,0,0.15);
+      border-color: var(--active);
+      box-shadow: 0 0 0 4px rgba(240,165,0,0.1);
+      animation: pulse-active 2s ease-in-out infinite;
+    }
+    .dot.upcoming {
+      background: var(--surface);
+      border-color: var(--upcoming);
+    }
+    @keyframes pulse-active {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(240,165,0,0.1); }
+      50% { box-shadow: 0 0 0 8px rgba(240,165,0,0.05); }
+    }
+
+    .phase-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .phase-card:hover { border-color: rgba(255,255,255,0.1); }
+    .phase-card.done { border-left: 3px solid var(--done); }
+    .phase-card.active { border-left: 3px solid var(--active); background: #141a20; }
+    .phase-card.upcoming { border-left: 3px solid var(--upcoming); }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .phase-header-left h2 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .phase-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      flex-shrink: 0;
+    }
+    .status-badge.done { background: rgba(0,200,150,0.12); color: var(--done); border: 1px solid rgba(0,200,150,0.25); }
+    .status-badge.active { background: rgba(240,165,0,0.12); color: var(--active); border: 1px solid rgba(240,165,0,0.25); }
+    .status-badge.upcoming { background: rgba(58,69,97,0.4); color: var(--text-muted); border: 1px solid var(--upcoming); }
+
+    .phase-desc {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .kpi .kpi-val {
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 14px;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .kpi .kpi-label { color: var(--text-muted); }
+
+    .tasks-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .tasks-list li {
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .tasks-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .phase-card.done .tasks-list li { color: #5a6e52; }
+    .phase-card.done .tasks-list li::before { color: var(--done); opacity: 0.4; }
+
+    /* ── JOHANNES DIVIDER ── */
+    .johannes-divider {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin: 8px 0 8px;
+    }
+    .johannes-spacer { width: 58px; flex-shrink: 0; }
+    .johannes-card {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(124,111,247,0.12), rgba(124,111,247,0.05));
+      border: 2px solid rgba(124,111,247,0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .johannes-icon {
+      font-size: 28px;
+    }
+    .johannes-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #a89ff7;
+      margin-bottom: 3px;
+    }
+    .johannes-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .johannes-card .date-tag {
+      margin-left: auto;
+      background: rgba(124,111,247,0.15);
+      border: 1px solid rgba(124,111,247,0.3);
+      color: #a89ff7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── END GOAL ── */
+    .end-goal {
+      background: linear-gradient(135deg, #0d1a18, #0a0d12);
+      border: 1px solid rgba(0,200,150,0.2);
+      border-radius: 16px;
+      padding: 40px 32px;
+      margin: 48px 0;
+      text-align: center;
+    }
+    .end-goal .eg-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+    .end-goal h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .end-goal .eg-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .end-goal-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+    .eg-num {
+      padding: 20px;
+      background: rgba(0,200,150,0.05);
+      border: 1px solid rgba(0,200,150,0.12);
+      border-radius: 12px;
+    }
+    .eg-num .val {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--brand);
+      letter-spacing: -0.03em;
+      display: block;
+    }
+    .eg-num .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── KPI DASHBOARD ── */
+    .kpi-table-section {
+      padding-bottom: 64px;
+    }
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .kpi-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi-table th:first-child { border-radius: 8px 0 0 0; }
+    .kpi-table th:last-child { border-radius: 0 8px 0 0; }
+    .kpi-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .kpi-table tr:last-child td { border-bottom: none; }
+    .kpi-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .kpi-table td:first-child { color: var(--text); font-weight: 500; }
+    .kpi-table .target { color: var(--brand); font-weight: 700; }
+    .kpi-table .final { color: var(--brand); font-weight: 800; font-size: 14px; }
+
+    /* ── ENGINE SECTION ── */
+    .engine-section {
+      padding-bottom: 64px;
+    }
+    .engine-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .engine-grid { grid-template-columns: 1fr; } }
+    .engine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .engine-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .engine-card .engine-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .engine-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0,200,150,0.1);
+      border: 1px solid rgba(0,200,150,0.2);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-num.loop {
+      background: rgba(240,165,0,0.1);
+      border-color: rgba(240,165,0,0.2);
+      color: var(--active);
+    }
+    .engine-step p { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+    .engine-step strong { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .phase-card { padding: 16px 18px; }
+      .timeline-track::before { left: 22px; }
+      .phase-dot { width: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Sales-Automations.ai</div>
+    <h1>Outbound Scale Roadmap<br><span>Q2 2026</span></h1>
+    <p class="hero-sub">Amir Dawoud — AI Research Developer &amp; Outbound Specialist<br>Building a self-iterating outbound engine from scratch, May–July 2026.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="num">1,000</div>
+        <div class="label">emails/day</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="num">30</div>
+        <div class="label">LinkedIn DMs/day</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="num">3–4</div>
+        <div class="label">demos/day (target)</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="num">€12k</div>
+        <div class="label">new MRR/month</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- WHY THIS ORDER -->
+    <div class="context-banner">
+      <div class="icon">💡</div>
+      <div>
+        <h3>Why this order matters</h3>
+        <p>Each phase unlocks the next. The copy brain feeds the campaigns. The campaigns feed the reply agent. The reply agent feeds the funnel. Only once the full pipeline is airtight does it make sense to pour paid ads on top. <strong>Every phase is a prerequisite for the one after it</strong> — skipping ahead would waste budget and miss leads permanently.</p>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+      <div class="section-title">Phase Breakdown — May 8 to July 31</div>
+      <div class="timeline-track">
+
+        <!-- PHASE 1 -->
+        <div class="phase">
+          <div class="phase-dot"><div class="dot done"></div></div>
+          <div class="phase-card done">
+            <div class="phase-header">
+              <div class="phase-header-left">
+                <h2>Phase 1 — Foundation Sprint</h2>
+                <div class="phase-date">May 8–11 · 4 days</div>
+              </div>
+              <div class="status-badge done">Done</div>
+            </div>
+            <p class="phase-desc">Built the intelligence layer the entire system runs on. Without this, campaigns would fire blind.</p>
+            <ul class="tasks-list">
+              <li>Copy brain built — all German cold email rules, best practices, ICP pain points documented</li>
+              <li>TAM mapped — 1,000–2,000 enriched German contacts (5–25 employee founder-led companies)</li>
+              <li>3–5 email sequences + 3–5 LinkedIn sequences written</li>
+              <li>Reply bank seeded — 10–15 objection/response pairs</li>
+              <li>German market rules locked in (Sie/du, GDPR framing, CTA norms)</li>
+            </ul>
+            <div class="kpis" style="margin-top:16px;">
+              <div class="kpi"><span class="kpi-val">1,000–2,000</span><span class="kpi-label">TAM leads mapped</span></div>
+              <div class="kpi"><span class="kpi-val">3–5</span><span class="kpi-label">email angles</span></div>
+              <div class="kpi"><span class="kpi-val">15+</span><span class="kpi-label">German rules in brain</span></div>
+              <div class="kpi"><span class="kpi-val">10–15</span><span class="kpi-label">reply bank pairs</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="phase">
+          <div class="phase-dot"><div class="dot done"></div></div>
+          <div class="phase-card done">
+            <div class="phase-header">
+              <div class="phase-header-left">
+                <h2>Phase 2 — Automation Launch</h2>
+                <div class="phase-date">May 12–18 · Week 1 of automation</div>
+              </div>
+              <div class="status-badge done">Done</div>
+            </div>
+            <p class="phase-desc">Engine turned on. 5 campaigns across 5 different angles deployed simultaneously. First real-world data collected within 24 hours.</p>
+            <ul class="tasks-list">
+              <li>5 campaigns live on Day 1 — 5 different angles running simultaneously</li>
+              <li>Email loop active: 1st iteration at 1,000 sends</li>
+              <li>LinkedIn loop active: 1st iteration at 200 DMs across 12 accounts</li>
+              <li>Reply agent integration started — reply bank growing daily</li>
+            </ul>
+            <div class="kpis" style="margin-top:16px;">
+              <div class="kpi"><span class="kpi-val">5</span><span class="kpi-label">campaigns live</span></div>
+              <div class="kpi"><span class="kpi-val">5,000–7,000</span><span class="kpi-label">emails sent</span></div>
+              <div class="kpi"><span class="kpi-val">150–210</span><span class="kpi-label">LinkedIn DMs</span></div>
+              <div class="kpi"><span class="kpi-val">3–8</span><span class="kpi-label">demos booked</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 3 (current) -->
+        <div class="phase">
+          <div class="phase-dot"><div class="dot active"></div></div>
+          <div class="phase-card active">
+            <div class="phase-header">
+              <div class="phase-header-left">
+                <h2>Phase 3 — Reply Agent + Tracking Dashboard</h2>
+                <div class="phase-date">May 19–25 · Finishing Monday May 25</div>
+              </div>
+              <div class="status-badge active">In Progress</div>
+            </div>
+            <p class="phase-desc">Two things happening in parallel right now: building the AI reply agent that handles every prospect response 24/7, and setting up the full tracking dashboard so everyone can see live numbers across all campaigns.</p>
+            <ul class="tasks-list">
+              <li><strong style="color:var(--text);">Reply Agent:</strong> AI handles every reply within &lt;2 minutes, regardless of timezone — pricing questions, soft deflections, interest signals, booking confirmations, ghosting recovery</li>
+              <li><strong style="color:var(--text);">Tracking Dashboard:</strong> Full visibility on emails sent, reply rate, demo bookings, show-up rate, close rate — all updated in real time</li>
+              <li>Reply bank scaled to 25+ scenarios covered</li>
+              <li>Human only handles edge cases — agent handles everything else</li>
+            </ul>
+            <div class="kpis" style="margin-top:16px;">
+              <div class="kpi"><span class="kpi-val">25+</span><span class="kpi-label">reply scenarios</span></div>
+              <div class="kpi"><span class="kpi-val">&lt;2 min</span><span class="kpi-label">response time</span></div>
+              <div class="kpi"><span class="kpi-val">15%+</span><span class="kpi-label">reply → booking rate</span></div>
+              <div class="kpi"><span class="kpi-val">10–15</span><span class="kpi-label">demos/week (by Jun 2)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOHANNES STARTS HERE -->
+        <div class="johannes-divider">
+          <div class="johannes-spacer"></div>
+          <div class="johannes-card">
+            <div class="johannes-icon">🚀</div>
+            <div>
+              <h3>Johannes' Trade Show Campaign Starts Here</h3>
+              <p>LinkedIn + email campaigns for Singapore/APAC (Johannes) and Germany/Europe (Anton) — targeting companies exhibiting at or attending trade shows 2–3 months out.</p>
+            </div>
+            <div class="date-tag">Mon 25 May</div>
+          </div>
+        </div>
+
+        <!-- PHASE 3B -->
+        <div class="phase">
+          <div class="phase-dot"><div class="dot upcoming"></div></div>
+          <div class="phase-card upcoming">
+            <div class="phase-header">
+              <div class="phase-header-left">
+                <h2>Phase 3B — Funnel Stack</h2>
+                <div class="phase-date">June 2–10 · 3–7 days</div>
+              </div>
+              <div class="status-badge upcoming">Upcoming</div>
+            </div>
+            <p class="phase-desc">Plug every leak in the pipeline. Show-up rate pushed from 70% to 78%+ by recovering no-shows and cancels with automated multi-step sequences.</p>
+            <ul class="tasks-list">
+              <li><strong style="color:var(--text);">No-Show:</strong> reschedule → 24hr follow-up → Loom → lead magnet → final nudge</li>
+              <li><strong style="color:var(--text);">Cancel:</strong> understanding reply → alternative time → value content → soft re-pitch</li>
+              <li><strong style="color:var(--text);">Reminders:</strong> 24hr + 2hr + 15min touchpoints before every call</li>
+              <li>Creative assets: Looms, lead magnets, voice notes</li>
+            </ul>
+            <div class="kpis" style="margin-top:16px;">
+              <div class="kpi"><span class="kpi-val">20%+</span><span class="kpi-label">no-show recovery</span></div>
+              <div class="kpi"><span class="kpi-val">25%+</span><span class="kpi-label">cancel recovery</span></div>
+              <div class="kpi"><span class="kpi-val">78%+</span><span class="kpi-label">show-up rate</span></div>
+              <div class="kpi"><span class="kpi-val">2–3</span><span class="kpi-label">demos/day by Jun 10</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 4 -->
+        <div class="phase">
+          <div class="phase-dot"><div class="dot upcoming"></div></div>
+          <div class="phase-card upcoming">
+            <div class="phase-header">
+              <div class="phase-header-left">
+                <h2>Phase 4 — Full Scale + ICP Expansion + Ads</h2>
+                <div class="phase-date">June 10 – July 31 · Full system live, compounding</div>
+              </div>
+              <div class="status-badge upcoming">Upcoming</div>
+            </div>
+            <p class="phase-desc">Once every layer of the pipeline is airtight, layer paid ads on top of proven outbound angles and expand to the 25–100 employee segment. By July 31: fully diversified, self-optimizing pipeline.</p>
+            <ul class="tasks-list">
+              <li>New TAM mapping for 25–100 employee German B2B segment</li>
+              <li>LinkedIn thought leadership ads amplifying top organic angles</li>
+              <li>Retargeting: warm leads who engaged but didn't book</li>
+              <li>Multi-touch: outbound + ads hitting the same prospect simultaneously</li>
+              <li>By end of Q2: 50–70 full iteration cycles run — copy significantly more refined than Day 1</li>
+            </ul>
+            <div class="kpis" style="margin-top:16px;">
+              <div class="kpi"><span class="kpi-val">3–4+</span><span class="kpi-label">demos/day</span></div>
+              <div class="kpi"><span class="kpi-val">80%+</span><span class="kpi-label">show-up rate</span></div>
+              <div class="kpi"><span class="kpi-val">20%</span><span class="kpi-label">close rate</span></div>
+              <div class="kpi"><span class="kpi-val">€12,000+</span><span class="kpi-label">new MRR/month</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ENGINE SECTION -->
+    <div class="engine-section">
+      <div class="section-title">How the Engine Works</div>
+      <div class="engine-grid">
+        <div class="engine-card">
+          <h3>Self-Iterating Email Loop</h3>
+          <div class="engine-sub">1,000 emails/day · 5 campaign angles simultaneously</div>
+          <div class="engine-step"><div class="step-num">1</div><p>Send 1,000 emails across 5 active angles</p></div>
+          <div class="engine-step"><div class="step-num">2</div><p>Evaluate reply rate, positive rate, booking rate</p></div>
+          <div class="engine-step"><div class="step-num">3</div><p>Kill lowest performers · iterate winners with slight changes</p></div>
+          <div class="engine-step"><div class="step-num loop">3×</div><p><strong>Every 3rd loop:</strong> launch 2 brand new angles to test fresh hypotheses</p></div>
+          <div class="engine-step"><div class="step-num loop">∞</div><p><strong>Repeat</strong> — each cycle outperforms the last</p></div>
+        </div>
+        <div class="engine-card">
+          <h3>Self-Iterating LinkedIn Loop</h3>
+          <div class="engine-sub">12 accounts · ~30 accepted connections/day · 30 DMs/day</div>
+          <div class="engine-step"><div class="step-num">1</div><p>Send DMs to new accepted connections across 12 accounts</p></div>
+          <div class="engine-step"><div class="step-num">2</div><p>Trigger: every 200 DMs sent → evaluate performance</p></div>
+          <div class="engine-step"><div class="step-num">3</div><p>Kill low performers · iterate winners · faster cycle than email</p></div>
+          <div class="engine-step"><div class="step-num loop">3×</div><p><strong>Every 3rd loop:</strong> 2 new angle tests introduced</p></div>
+          <div class="engine-step"><div class="step-num loop">∞</div><p><strong>Multiple cycles/week</strong> — copy converges to winners faster</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI DASHBOARD -->
+    <div class="kpi-table-section">
+      <div class="section-title">Master KPI Dashboard</div>
+      <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Now (May 6)</th>
+              <th>Week 1 (May 12–18)</th>
+              <th>End of May</th>
+              <th>End of June</th>
+              <th>End of Q2 (Jul 31)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Emails / day</td><td>—</td><td>1,000</td><td>1,000</td><td>1,000</td><td class="final">1,000+</td></tr>
+            <tr><td>LinkedIn DMs / day</td><td>~0</td><td>30</td><td>30</td><td>30</td><td class="final">30+</td></tr>
+            <tr><td>Active campaign angles</td><td>0</td><td>5</td><td>7+</td><td>10+</td><td class="final">12+</td></tr>
+            <tr><td>Demos booked / day</td><td>~0.2</td><td>0.5–1</td><td>1–2</td><td class="target">3–4</td><td class="final">3–4+</td></tr>
+            <tr><td>Show-up rate</td><td>~70%</td><td>70%</td><td>72%</td><td class="target">78%</td><td class="final">80%+</td></tr>
+            <tr><td>ICP-fit rate</td><td>56.2%</td><td>60%</td><td>65%</td><td class="target">70%</td><td class="final">72%+</td></tr>
+            <tr><td>Close rate</td><td>14.6%</td><td>14.6%</td><td>16%</td><td class="target">18%</td><td class="final">20%</td></tr>
+            <tr><td>Reply agent response time</td><td>Manual</td><td>Building</td><td>Building</td><td class="target">&lt;2 min</td><td class="final">&lt;2 min</td></tr>
+            <tr><td>New clients / week</td><td>~0</td><td>0</td><td>0.5</td><td class="target">1</td><td class="final">1+</td></tr>
+            <tr><td><strong>New MRR added / month</strong></td><td>€0</td><td>—</td><td>~€3,000</td><td class="target">~€9,000</td><td class="final">€12,000+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- END GOAL -->
+    <div class="end-goal">
+      <div class="eg-label">What "Done" Looks Like — End of Q2 (July 31)</div>
+      <h2>A fully operational, self-compounding pipeline</h2>
+      <p class="eg-sub">Every 1,000 emails and every 200 LinkedIn DMs, the copy gets smarter. By end of Q2 we'll have run 50–70 full iteration cycles — significantly more refined than Day 1, and compounding into Q3.</p>
+      <div class="end-goal-numbers">
+        <div class="eg-num"><span class="val">3–4</span><span class="lbl">Qualified demos/day</span></div>
+        <div class="eg-num"><span class="val">80%</span><span class="lbl">Show-up rate</span></div>
+        <div class="eg-num"><span class="val">20%</span><span class="lbl">Close rate</span></div>
+        <div class="eg-num"><span class="val">€12k+</span><span class="lbl">New MRR / month</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Sales-Automations.ai · Internal Strategy Document · Q2 2026 · Amir Dawoud
+  </footer>
+
+</body>
+</html>
